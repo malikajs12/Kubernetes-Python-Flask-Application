@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: flask-calculator
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: flask-calculator
+
+  template:
+    metadata:
+      labels:
+        app: flask-calculator
+
+    spec:
+      containers:
+        - name: flask-calculator
+          image: malikajs12/calculator
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 5000
